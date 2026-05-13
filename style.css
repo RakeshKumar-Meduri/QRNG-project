@@ -1,0 +1,405 @@
+:root {
+    --bg-color: #0b0e14;
+    --panel-bg: rgba(20, 25, 34, 0.65);
+    --primary: #4ecca3;
+    --primary-glow: rgba(78, 204, 163, 0.4);
+    --secondary: #6e84a3;
+    --text-main: #f0f4f8;
+    --border: rgba(255, 255, 255, 0.1);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --glass-blur: blur(16px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Blobs for specific aesthetic */
+.blob {
+    position: absolute;
+    filter: blur(100px);
+    z-index: -1;
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(78, 204, 163, 0.2) 0%, rgba(20, 25, 34, 0) 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(50, 65, 150, 0.2) 0%, rgba(20, 25, 34, 0) 70%);
+    bottom: -200px;
+    right: -200px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(140, 78, 204, 0.15) 0%, rgba(20, 25, 34, 0) 70%);
+    top: 40%;
+    left: 60%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    width: 90%;
+    max-width: 900px;
+    padding: 40px;
+    box-shadow: var(--card-shadow);
+    z-index: 10;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.quantum-spin {
+    color: var(--primary);
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+header p {
+    color: var(--secondary);
+    font-weight: 300;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    width: 120px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4ecca3, #3da081);
+    color: #0b0e14;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-family: 'Outfit', sans-serif;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-primary i {
+    font-size: 1.2rem;
+}
+
+.status-panel {
+    margin-bottom: 30px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.idle { background: var(--secondary); }
+.dot.running { 
+    background: #ffcc00; 
+    box-shadow: 0 0 10px #ffcc00; 
+    animation: blink 1s infinite alternate;
+}
+.dot.done { 
+    background: var(--primary); 
+    box-shadow: 0 0 10px var(--primary-glow); 
+}
+
+@keyframes blink {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.circuit-visualizer {
+    display: flex;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px dashed var(--border);
+    min-height: 80px;
+    overflow: hidden;
+    position: relative;
+    justify-content: center;
+}
+
+.qubit {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    position: relative;
+}
+
+.qubit.h-gate {
+    background: rgba(140, 78, 204, 0.2);
+    border-color: rgba(140, 78, 204, 0.5);
+    color: #e0b0ff;
+    animation: pulse-gate 2s infinite;
+}
+
+.qubit.measured {
+    background: rgba(78, 204, 163, 0.2);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: scale(1);
+    transition: all 0.3s;
+}
+
+@keyframes pulse-gate {
+    0% { box-shadow: 0 0 0 0 rgba(140, 78, 204, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(140, 78, 204, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(140, 78, 204, 0); }
+}
+
+.results-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.result-box {
+    background: rgba(20, 25, 34, 0.8);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+}
+
+.result-box.secure {
+    border-color: rgba(78, 204, 163, 0.3);
+    background: linear-gradient(to right, rgba(20, 25, 34, 0.9), rgba(15, 35, 30, 0.8));
+}
+
+.result-box h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #a0b6d4;
+}
+
+.result-box.secure h3 {
+    color: var(--primary);
+}
+
+.code-view {
+    background: #050608;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: #ddd;
+    word-wrap: break-word;
+    word-break: break-all;
+    border: 1px solid #1a202c;
+    min-height: 55px;
+    max-height: 140px;
+    overflow-y: auto;
+    display: block;
+}
+
+.meta-info {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+    text-align: right;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+footer strong {
+    color: #e0b0ff;
+}
+
+/* Theory Panel Styles */
+.theory-panel {
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+}
+
+.theory-panel h2 {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.theory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.theory-card {
+    background: rgba(10, 15, 25, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.theory-card:hover {
+    transform: translateY(-5px);
+    background: rgba(10, 15, 25, 0.7);
+    border-color: rgba(78, 204, 163, 0.4);
+}
+
+.card-icon {
+    font-size: 1.6rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.theory-card h4 {
+    margin-bottom: 8px;
+    color: #f0f4f8;
+    font-size: 1.1rem;
+}
+
+.theory-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #a0b6d4;
+    font-weight: 300;
+}
+
+@media (max-width: 768px) {
+    .theory-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

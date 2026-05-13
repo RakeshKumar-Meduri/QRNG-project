@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Web Interface - Qiskit</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-atom quantum-spin"></i>
+                <h1>Quantum Core</h1>
+            </div>
+            <p>Cryptographically Secure Random Number Generation powered by <strong>IBM Qiskit</strong></p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls">
+                <div class="input-group">
+                    <label for="bytes-input">Key Size (Bytes):</label>
+                    <input type="number" id="bytes-input" value="32" min="16" max="256">
+                </div>
+                <button id="generate-btn" class="btn-primary">
+                    <span class="btn-text">Generate Secure Key</span>
+                    <i class="fa-solid fa-microchip"></i>
+                </button>
+                <button id="qkd-btn" class="btn-primary" style="background: transparent; border: 2px solid var(--primary); color: var(--primary);">
+                    <span class="btn-text">Entanglement QKD Mode</span>
+                    <i class="fa-solid fa-link"></i>
+                </button>
+            </div>
+            
+            <div class="hack-toggle" style="text-align: center; margin-bottom: 30px;">
+                <label style="color: #ff4d4d; font-family: 'Outfit'; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <input type="checkbox" id="eve-toggle" style="accent-color: #ff4d4d; width: 18px; height: 18px;">
+                    <i class="fa-solid fa-user-ninja"></i> Simulate "Eve" Interception (Hack)
+                </label>
+            </div>
+
+            <div class="status-panel">
+                <div class="status-indicator">
+                    <div id="status-dot" class="dot idle"></div>
+                    <span id="status-text">System Idle. Awaiting Superposition...</span>
+                </div>
+                <div class="circuit-visualizer" id="circuit-viz">
+                    <!-- Qubits will be rendered here via JS -->
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <div class="result-box">
+                    <h3><i class="fa-solid fa-wave-square"></i> Raw Quantum Entropy</h3>
+                    <div class="code-view" id="raw-output">--</div>
+                    <span class="meta-info" id="raw-meta">Waiting for measurement...</span>
+                </div>
+
+                <div class="result-box secure">
+                    <h3 id="secure-title"><i class="fa-solid fa-shield-halved"></i> Secure Hashed Key (SHA-256)</h3>
+                    <div class="code-view" id="hex-output">--</div>
+                    <span class="meta-info">Uniform, cryptographic hex data.</span>
+                </div>
+
+                <div class="result-box secure" id="bob-box" style="display: none; border-color: rgba(140, 78, 204, 0.4); background: linear-gradient(to right, rgba(20, 25, 34, 0.9), rgba(30, 15, 35, 0.8));">
+                    <h3 style="color: #e0b0ff;"><i class="fa-solid fa-user-secret"></i> Bob's Entangled Key Verification</h3>
+                    <div class="code-view" id="bob-hex-output">--</div>
+                    <span class="meta-info">This key matches perfectly due to 100% Spooky Action at a Distance!</span>
+                </div>
+            </div>
+            
+            <div class="theory-panel">
+                <h2><i class="fa-solid fa-graduation-cap"></i> Theory of Operation for Evaluators</h2>
+                <div class="theory-grid">
+                    <div class="theory-card">
+                        <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h4>1. Superposition (QRNG)</h4>
+                        <p>Classical RNGs are predictable and mathematically vulnerable. We run code exclusively on <strong>IBM Qiskit</strong> to apply a <strong>Hadamard Gate</strong>, forcing Qubits into a pure quantum state of 1 and 0 simultaneously. Measuring them causes an unpredictable physical collapse, generating unhackable true random entropy.</p>
+                    </div>
+                    <div class="theory-card" style="border-color: rgba(140, 78, 204, 0.3);">
+                        <div class="card-icon" style="color: #e0b0ff;"><i class="fa-solid fa-link"></i></div>
+                        <h4>2. Entanglement (QKD)</h4>
+                        <p>We use Quantum Entanglement to securely distribute passwords! <strong>CNOT (cx) Gates</strong> entangle qubit pairs together into 'EPR states'. When Alice and Bob measure their respective halves of the entangled pairs, they mathematically receive perfectly matched encryption keys via "Spooky action at a distance"—creating an unbreakable cipher channel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <span>Status: <strong>Connected to Qiskit Aer Simulator</strong></span>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
